@@ -1,0 +1,164 @@
+
+.guest-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background, #f7f8fc);
+}
+
+.guest-header {
+  min-height: 76px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8eaf0;
+}
+
+.guest-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #172b49;
+  font-size: 21px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.guest-brand-icon {
+  display: flex;
+  align-items: center;
+  color: #345c9c;
+}
+
+.guest-brand-highlight {
+  color: #345c9c;
+}
+
+.guest-navigation {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.guest-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #697386;
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.guest-nav-link:hover,
+.guest-nav-link.active {
+  color: #345c9c;
+}
+
+.guest-login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 9px;
+  background: #172b49;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.guest-login-button:hover {
+  background: #345c9c;
+}
+
+.guest-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 25px 5%;
+}
+
+.guest-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #687386;
+  font-size: 13px;
+}
+
+.guest-status > span:not(:first-child) {
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+}
+
+.guest-status-label {
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #eaf0ff;
+  color: #345c9c;
+  font-weight: 650;
+}
+
+.guest-footer {
+  padding: 22px 5%;
+  background: #ffffff;
+  border-top: 1px solid #e8eaf0;
+  text-align: center;
+  color: #7b8495;
+  font-size: 13px;
+}
+
+.guest-footer p {
+  margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+  .guest-header {
+    padding: 16px 5%;
+    flex-wrap: wrap;
+  }
+
+  .guest-navigation {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #eef0f4;
+  }
+
+  .guest-nav-link {
+    font-size: 12px;
+  }
+
+  .guest-login-button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .guest-brand {
+    font-size: 18px;
+  }
+
+  .guest-main {
+    padding: 20px 4%;
+  }
+
+  .guest-status {
+    gap: 8px;
+  }
+}

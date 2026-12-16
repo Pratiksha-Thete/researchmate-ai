@@ -1,0 +1,242 @@
+
+.chat-history {
+  width: 100%;
+  padding: 18px 14px;
+  border-bottom: 1px solid #e8eaf0;
+}
+
+.chat-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.chat-history-heading h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.chat-history-heading button {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+}
+
+.chat-history-heading button:hover {
+  background: #f1f5f9;
+}
+
+.history-new-chat {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.history-new-chat:hover {
+  background: #f1f5f9;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 15px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.history-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.history-item:hover {
+  background: #f1f5f9;
+}
+
+.history-item.active {
+  background: #eaf0f8;
+  color: #0b1a2e;
+}
+
+.history-item-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-item-content > span {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.history-item-content small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.history-message,
+.history-error {
+  padding: 12px 5px;
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.history-error {
+  color: #dc2626;
+}
+
+@media (max-width: 768px) {
+  .chat-history {
+    padding: 14px 10px;
+  }
+
+  .history-list {
+    max-height: 200px;
+  }
+}
+
+.history-item-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.history-item-row .history-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.history-item-row:hover .history-action-button {
+  opacity: 1;
+}
+
+.history-action-button:hover {
+  background: #e2e8f0;
+  color: #0b1a2e;
+}
+
+@media (max-width: 768px) {
+  .history-action-button {
+    opacity: 1;
+  }
+}
+
+/* =================================
+   CHAT HISTORY - DARK MODE
+================================= */
+
+[data-theme="dark"] .chat-history {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .chat-history-heading h3 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .chat-history-heading button {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .chat-history-heading button:hover {
+  background: var(--hover-bg);
+}
+
+[data-theme="dark"] .history-new-chat {
+  background: var(--input-bg);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .history-new-chat:hover {
+  background: var(--hover-bg);
+}
+
+[data-theme="dark"] .history-item {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .history-item:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .history-item.active {
+  background: #303b63;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .history-item-content small {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .history-message {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .history-error {
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .history-action-button {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .history-action-button:hover {
+  background: #344158;
+  color: #ffffff;
+}
+
