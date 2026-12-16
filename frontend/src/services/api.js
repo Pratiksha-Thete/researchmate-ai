@@ -3,10 +3,9 @@ import axios from "axios";
 import { supabase } from "./supabase";
 
 const API = axios.create({
-  baseURL: "http://127.0.0.1:8000/api",
+  baseURL: "https://researchmate-ai-backend.vercel.app/api",
 });
 
-// Automatically attach Supabase access token
 API.interceptors.request.use(
   async (config) => {
     const {
