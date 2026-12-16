@@ -1,10 +1,11 @@
-
 import { useEffect, useState } from "react";
-import { Outlet, useLocation, useNavigate, Link } from "react-router-dom";
-import { Menu, Bell, FileText, MessageSquare, X } from "lucide-react";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Menu, Bell, FileText, MessageSquare, X, User } from "lucide-react";
 
 import Sidebar from "./Sidebar";
 import API from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
+
 import "../../styles/MainLayout.css";
 
 function MainLayout() {
@@ -13,6 +14,8 @@ function MainLayout() {
   const [notifications, setNotifications] = useState([]);
   const [loadingNotifications, setLoadingNotifications] = useState(true);
   const [hasReadNotifications, setHasReadNotifications] = useState(false);
+
+  const { user } = useAuth();
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -30,6 +33,23 @@ function MainLayout() {
   };
 
   const pageTitle = pageTitles[location.pathname] || "ResearchMate AI";
+
+  // Get logged-in user's name
+  const fullName = user?.user_metadata?.full_name || "";
+  const email = user?.email || "";
+
+  // Generate initials from user's name or email
+  const userInitials = fullName
+    ? fullName
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((word) => word[0])
+        .join("")
+        .toUpperCase()
+    : email
+        ? email[0].toUpperCase()
+        : "U";
 
   useEffect(() => {
     const fetchNotifications = async () => {
@@ -104,6 +124,7 @@ function MainLayout() {
           </div>
 
           <div className="topbar-right">
+            {/* Notifications */}
             <div className="notification-wrapper">
               <button
                 className="notification-button"
@@ -173,7 +194,9 @@ function MainLayout() {
                             <strong>{notification.title}</strong>
                             <span>{notification.description}</span>
                             <small>
-                              {formatNotificationDate(notification.created_at)}
+                              {formatNotificationDate(
+                                notification.created_at
+                              )}
                             </small>
                           </span>
                         </button>
@@ -184,7 +207,14 @@ function MainLayout() {
               )}
             </div>
 
-            <div className="topbar-avatar">P</div>
+            {/* Dynamic User Avatar */}
+            <div
+              className="topbar-avatar"
+              title={fullName || email || "User"}
+              aria-label={`Logged in as ${fullName || email || "User"}`}
+            >
+              {userInitials || <User size={20} />}
+            </div>
           </div>
         </header>
 

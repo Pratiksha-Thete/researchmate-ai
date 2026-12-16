@@ -59,13 +59,15 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
-  const logout = async () => {
-    const { error } = await supabase.auth.signOut();
+const logout = async () => {
+  const { error } = await supabase.auth.signOut();
 
-    if (error) {
-      throw error;
-    }
-  };
+  if (error) {
+    throw error;
+  }
+
+  setUser(null);
+};
 
   return (
     <AuthContext.Provider

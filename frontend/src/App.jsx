@@ -3,7 +3,7 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate
+  Navigate,
 } from "react-router-dom";
 
 import MainLayout from "./components/layout/MainLayout";
@@ -32,7 +32,12 @@ function ProtectedRoute({ children }) {
     return <div>Loading...</div>;
   }
 
-  return user ? children : <Navigate to="/login" replace />;
+  // Redirect logged-out users to the public homepage
+  if (!user) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
 }
 
 function PublicRoute({ children }) {
@@ -42,9 +47,7 @@ function PublicRoute({ children }) {
     return <div>Loading...</div>;
   }
 
-  return user
-    ? <Navigate to="/dashboard" replace />
-    : children;
+  return user ? <Navigate to="/dashboard" replace /> : children;
 }
 
 function App() {
@@ -52,7 +55,7 @@ function App() {
     <BrowserRouter>
       <GuestProvider>
         <Routes>
-
+          {/* Public Homepage */}
           <Route path="/" element={<Home />} />
 
           {/* Authentication */}
@@ -74,7 +77,7 @@ function App() {
             }
           />
 
-          {/* Password recovery route - intentionally public */}
+          {/* Password Recovery */}
           <Route
             path="/reset-password"
             element={<ResetPassword />}
@@ -86,7 +89,6 @@ function App() {
               index
               element={<Navigate to="/try/upload" replace />}
             />
-
             <Route path="upload" element={<GuestUpload />} />
             <Route path="ask" element={<GuestAskAI />} />
           </Route>
@@ -107,11 +109,11 @@ function App() {
             <Route path="settings" element={<Settings />} />
           </Route>
 
+          {/* Unknown Routes */}
           <Route
             path="*"
             element={<Navigate to="/" replace />}
           />
-
         </Routes>
       </GuestProvider>
     </BrowserRouter>
