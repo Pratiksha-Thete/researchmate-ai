@@ -1,6 +1,7 @@
 
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+
 from app.api.routes import guest
 from app.api.routes import documents, search, qa, conversations, dashboard
 from app.core.auth import get_current_user
@@ -11,12 +12,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Allow React frontend to communicate with FastAPI
+# Allow local and deployed React frontends
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://researchmate-ai-bice.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -30,6 +32,8 @@ app.include_router(qa.router)
 app.include_router(conversations.router)
 app.include_router(dashboard.router)
 app.include_router(guest.router)
+
+
 @app.get("/")
 def root():
     return {
